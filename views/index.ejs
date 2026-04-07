@@ -1,0 +1,32 @@
+<form action="/creatdata">
+   <input type="hidden" name="id" id=""  value="<%= edit ? edit._id : "" %>">
+   <input type="text" name="name" placeholder="Type of Name" value="<%= edit ? edit.name : "" %>">
+   <input type="email" name="email" placeholder="Type of Email" value="<%= edit ? edit.email : "" %>">
+   <input type="password" name="password" placeholder="Type of Password" value="<%= edit ? edit.password : "" %>">
+   <input type="submit" name="submit" id="">
+</form>
+<table border="1">
+<tr>
+   <th>Name</th>
+   <th>Email</th>
+   <th>Password</th>
+   <th>Delete</th>
+   <th>Update</th>
+</tr>
+<tbody>
+   <%
+   data.map((i, index) =>{
+      %>
+      <tr>
+         <td><%= i.name %></td>
+         <td><%= i.email %></td>
+         <td><%= i.password %></td>
+         <td><a href="/deletedata/<%= i._id %>">Delete</a></td>
+         <td><a href="/updata/<%= i._id %>">Update</a></td>
+         
+      </tr>
+      <%
+   })
+   %>
+</tbody>
+</table>
